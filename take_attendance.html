@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Take Attendance</title>
+</head>
+<body>
+
+<h2>Take Attendance</h2>
+
+<form method="POST">
+
+    <label>Select Subject:</label>
+    <select name="subject" required>
+        {% for subject in subjects %}
+            <option value="{{ subject.id }}">{{ subject.subject_name }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Select Date:</label>
+    <input type="date" name="date" required>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Present</th>
+            <th>Absent</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.roll_no }}</td>
+            <td>{{ student.name }}</td>
+            <td>
+                <input type="radio" name="status_{{ student.id }}" value="Present" required>
+            </td>
+            <td>
+                <input type="radio" name="status_{{ student.id }}" value="Absent">
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+    <button type="submit">Save Attendance</button>
+
+</form>
+
+</body>
+</html>

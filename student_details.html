@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+</head>
+<body>
+
+<h2>Student Attendance Details</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Mobile</th>
+
+        {% for subject in subjects %}
+            <th>{{ subject.subject_name }} %</th>
+        {% endfor %}
+
+        <th>Overall %</th>
+    </tr>
+
+    {% for student in student_data %}
+    <tr>
+        <td>{{ student.roll_no }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.mobile }}</td>
+
+        {% for subject in subjects %}
+            <td>{{ student.attendance[subject.subject_name] }}%</td>
+        {% endfor %}
+
+        <td><b>{{ student.overall }}%</b></td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

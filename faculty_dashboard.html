@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Attendance System</h2>
+    <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="/take_attendance">Take Attendance</a></li>
+        <li><a href="/view_attendance">View Attendance</a></li>
+        <li><a href="/student_details">Student Details</a></li>
+        <a href="/logout" style="float:right;color:red;">Logout</a>
+
+    </ul>
+</div>
+
+<div class="main">
+    <h1>Welcome Faculty</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Students</h3>
+            <p>120</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Subjects</h3>
+            <p>6</p>
+        </div>
+
+        <div class="card">
+            <h3>Today Attendance</h3>
+            <p>85%</p>
+        </div>
+
+        <div class="card">
+            <h3>Low Attendance</h3>
+            <p>10 Students</p>
+        </div>
+    </div>
+</div>
+<h2>Faculty Dashboard</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <p>{{ total }}</p>
+    </div>
+
+    <div class="card green">
+        <h3>Present Today</h3>
+        <p>{{ present }}</p>
+    </div>
+
+    <div class="card red">
+        <h3>Absent Today</h3>
+        <p>{{ absent }}</p>
+    </div>
+
+    <div class="card blue">
+        <h3>Attendance %</h3>
+        <p>{{ percent }}%</p>
+    </div>
+
+</div>
+
+
+</body>
+</html>
