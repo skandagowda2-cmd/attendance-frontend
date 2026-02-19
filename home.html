@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri JCBM College - Attendance System</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== GLOBAL ANIMATION (Smooth Load) ===== */
+body {
+    animation: pageFade 1s ease-in-out;
+}
+
+@keyframes pageFade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* ===== TOP HEADER ===== */
+.top-bar {
+    background: #0c2d57;
+    color: white;
+    padding: 8px 20px;
+    text-align: right;
+    font-size: 14px;
+    animation: slideDown 1s ease;
+}
+
+@keyframes slideDown {
+    from {transform: translateY(-40px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+/* ===== MAIN HEADER ===== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    animation: fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp {
+    from {transform: translateY(30px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ===== LOGO ANIMATION ===== */
+.logo {
+    width: 70px;
+    height: 70px;
+    background: #0c2d57;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid #0c2d57;
+    animation: popLogo 1.2s ease;
+}
+
+@keyframes popLogo {
+    0% {transform: scale(0); opacity: 0;}
+    70% {transform: scale(1.2);}
+    100% {transform: scale(1); opacity: 1;}
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.college-name h1 {
+    font-size: 22px;
+    color: #0c2d57;
+}
+
+.college-name p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ===== HEADER BUTTONS ===== */
+.header-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.header-buttons a {
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button Shine Animation */
+.header-buttons a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.25);
+    transform: skewX(-25deg);
+    transition: 0.5s;
+}
+
+.header-buttons a:hover::after {
+    left: 120%;
+}
+
+/* Login Button */
+.btn-login {
+    background: #f57c00;
+    color: white;
+}
+.btn-login:hover {
+    background: #d96c00;
+    transform: translateY(-3px);
+}
+
+/* Register Button */
+.btn-register {
+    background: #0c2d57;
+    color: white;
+}
+.btn-register:hover {
+    background: #163a70;
+    transform: translateY(-3px);
+}
+
+/* Dashboard Button */
+.btn-dashboard {
+    background: #2e7d32;
+    color: white;
+}
+.btn-dashboard:hover {
+    background: #256528;
+    transform: translateY(-3px);
+}
+
+/* ===== NAVIGATION ===== */
+.navbar {
+    background: #163a70;
+    padding: 12px 40px;
+    animation: fadeUp 1.5s ease;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+    position: relative;
+}
+
+/* Underline Animation */
+.navbar ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: #f57c00;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+
+.navbar ul li a:hover {
+    color: #f57c00;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    padding: 60px 30px;
+    background-image: url("college.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Overlay */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* HERO CONTENT */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* HERO TEXT */
+.hero-text {
+    flex: 1;
+    max-width: 600px;
+    color: white;
+    animation: fadeLeft 1.4s ease;
+}
+
+.hero-text h2 {
+    font-size: 42px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    margin-top: 15px;
+    line-height: 1.7;
+    color: #f1f1f1;
+}
+
+/* HERO IMAGES */
+.hero-images {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    animation: fadeRight 1.4s ease;
+    position: relative;
+}
+
+/* 2 Images Style */
+.hero-images img {
+    width: 190px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid rgba(255,255,255,0.7);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transition: 0.4s;
+}
+
+/* Hover Animation */
+.hero-images img:hover {
+    transform: scale(1.12) rotate(3deg);
+}
+
+/* Image 1 floating */
+.hero-images img:nth-child(1) {
+    animation: floatImg1 3s ease-in-out infinite;
+}
+
+/* Image 2 floating + delay */
+.hero-images img:nth-child(2) {
+    margin-top: 35px;
+    animation: floatImg2 3s ease-in-out infinite;
+}
+
+/* Floating Animations */
+@keyframes floatImg1 {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+}
+
+@keyframes floatImg2 {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(15px);}
+}
+
+@keyframes fadeLeft {
+    from {opacity: 0; transform: translateX(-60px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+
+@keyframes fadeRight {
+    from {opacity: 0; transform: translateX(60px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+
+/* ===== FEATURES ===== */
+.features {
+    padding: 60px 40px;
+    background: white;
+    text-align: center;
+    animation: fadeUp 1.5s ease;
+}
+
+.features h2 {
+    color: #0c2d57;
+    margin-bottom: 40px;
+    font-size: 32px;
+}
+
+/* FEATURE CARDS */
+.feature-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 260px;
+    padding: 25px;
+    background: #f4f6fa;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.4s;
+    animation: zoomIn 1.5s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+}
+
+@keyframes zoomIn {
+    from {opacity: 0; transform: scale(0.85);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #163a70;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #0c2d57;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    animation: fadeUp 2s ease;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 950px){
+    .header{
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero{
+        padding: 70px 20px;
+        min-height: 520px;
+    }
+
+    .hero-content{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text h2{
+        font-size: 32px;
+    }
+
+    .hero-text p{
+        font-size: 18px;
+        line-height: 1.6;
+        margin-top: 15px;
+    }
+
+    .hero-images{
+        margin-top: 25px;
+    }
+
+    .hero-images img{
+        width: 150px;
+        height: 190px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    Email: srijcbmcollege@gmail.com | Contact: +91 98765 43210
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo-section">
+
+        <!-- LOGO IMAGE -->
+        <div class="logo">
+            <img src="i.png" alt="College Logo">
+        </div>
+
+        <div class="college-name">
+            <h1>Sri JCBM College</h1>
+            <p>Attendance Management System</p>
+        </div>
+    </div>
+
+    <!-- Login + Register + Dashboard -->
+    <div class="header-buttons">
+        <a href="login.html" class="btn-login">Login</a>
+        <a href="register.html" class="btn-register">Register</a>
+        <a href="dashboard.html" class="btn-dashboard">Dashboard</a>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="navbar">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="institute-portal.html">Institute Portal</a></li>
+    </ul>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="hero-text">
+            <h2>Welcome to Sri JCBM College Attendance System</h2>
+            <p>
+                A modern and secure platform to manage student attendance efficiently.
+                Faculty can record attendance, and students can track their attendance progress online.
+            </p>
+        </div>
+
+        <!-- HERO 2 IMAGES -->
+        <div class="hero-images">
+           
+            <img src="c2.jpg" alt="Attendance Image 2">
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Software Features</h2>
+    <div class="feature-cards">
+        <div class="card">
+            <h3>Faculty Portal</h3>
+            <p>Teachers can mark and update attendance easily and securely.</p>
+        </div>
+        <div class="card">
+            <h3>Student Dashboard</h3>
+            <p>Students can check attendance percentage and academic progress online.</p>
+        </div>
+        <div class="card">
+            <h3>Reports</h3>
+            <p>Generate monthly and semester attendance reports instantly.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 Sri JCBM College | All Rights Reserved
+</div>
+
+</body>
+</html>
